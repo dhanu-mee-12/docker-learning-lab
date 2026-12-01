@@ -1,0 +1,14 @@
+{
+  "name": "docker-learning-lab-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A minimal web app for learning Docker and Compose",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "check": "node --check src/server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
