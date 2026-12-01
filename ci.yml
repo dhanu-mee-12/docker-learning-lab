@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        working-directory: app
+        run: npm run check
+      - name: Build Docker image
+        run: docker build --tag docker-learning-lab:ci .
+      - name: Smoke test image
+        run: |
+          docker run --detach --name docker-learning-lab-ci -p 3000:3000 docker-learning-lab:ci
+          trap 'docker rm --force docker-learning-lab-ci' EXIT
+          for attempt in {1..20}; do
+            curl --fail --silent http://localhost:3000/health && exit 0
+            sleep 1
+          done
+          docker logs docker-learning-lab-ci
+          exit 1
