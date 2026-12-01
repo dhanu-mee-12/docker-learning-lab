@@ -1,0 +1,20 @@
+# Dependencies and build output
+node_modules
+npm-debug.log*
+coverage
+
+# Git and editor files
+.git
+.gitignore
+.github
+.vscode
+.idea
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# OS and logs
+.DS_Store
+*.log
